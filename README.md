@@ -29,9 +29,57 @@ footer{text-align:center;color:#71829d;padding:25px;border-top:1px solid var(--l
 .language-option:hover{background:#203b5e}.language-group{padding:9px 10px 4px;color:#75cfff;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:1px}
 #google_translate_element{position:absolute;left:-9999px;top:-9999px}
 
+
+/* STIJN UNBLOCKED GAMES — scroll/3D upgrade */
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 50% 0%,#15365b 0,transparent 42%),radial-gradient(ellipse at 50% 65%,#101d35 0,transparent 48%),var(--bg)}
+.scroll-progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#36a4ff,#51e0df,#a879ff);z-index:100;box-shadow:0 0 15px #36a4ff99}
+.side-3d{position:fixed;top:0;bottom:0;width:clamp(72px,10vw,150px);z-index:0;pointer-events:none;perspective:900px;opacity:.78}
+.side-3d.left{left:0}.side-3d.right{right:0}
+.side-3d i{position:absolute;display:block;transform-style:preserve-3d;will-change:transform}
+.orb{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#e8fbff 0,#62cfff 12%,#2866c8 48%,#101d4b 78%);box-shadow:inset -9px -10px 18px #050a25aa,0 12px 35px #248cff55;animation:floatOrb 6s ease-in-out infinite}
+.orb-a{top:18%;left:28%}.orb-b{top:72%;left:42%;width:30px;height:30px;animation-delay:-2s}.orb-c{top:42%;right:22%;width:58px;height:58px;animation-delay:-3s}
+.cube{width:38px;height:38px;background:linear-gradient(135deg,#62e9e3,#2859a8);border:1px solid #a6ffff99;box-shadow:0 10px 30px #24baff44;transform:rotateX(28deg) rotateY(38deg) rotateZ(20deg);animation:floatCube 8s ease-in-out infinite}
+.cube:before,.cube:after,.cube b{content:"";position:absolute;inset:0;border:1px solid #b5ffff77;background:#3a84c955;transform-origin:center}
+.cube:before{transform:translateZ(-18px) rotateY(0deg)}.cube:after{transform:rotateY(90deg) translateZ(19px)}.cube b{transform:rotateX(90deg) translateZ(19px)}
+.cube-a{top:43%;left:30%}.cube-b{top:15%;right:30%;animation-delay:-3s}.cube-c{top:78%;right:34%;width:28px;height:28px;animation-delay:-5s}
+.ring{width:54px;height:54px;border:7px solid #9d7cff;border-left-color:#3bd7ff;border-bottom-color:#3bd7ff;border-radius:50%;box-shadow:0 0 24px #876cff88,inset 0 0 15px #3bd7ff55;transform:rotateX(62deg) rotateY(-25deg);animation:spinRing 13s linear infinite}
+.ring-a{top:58%;left:22%}.ring-b{top:62%;right:20%;width:68px;height:68px;animation-direction:reverse}
+@keyframes floatOrb{0%,100%{translate:0 0}50%{translate:0 -22px}}
+@keyframes floatCube{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -20px;rotate:16deg}}
+@keyframes spinRing{to{rotate:360deg}}
+header,main,footer{position:relative;z-index:1}
+main{max-width:1320px}
+.hero{position:relative;overflow:hidden;box-shadow:0 22px 65px #0005;animation:heroIn .8s cubic-bezier(.2,.8,.2,1) both}
+.hero:after{content:"";position:absolute;width:280px;height:280px;right:5%;top:-150px;border-radius:50%;background:radial-gradient(circle,#54dfff38,transparent 68%);pointer-events:none}
+.game{opacity:0;transform:translateY(22px) scale(.985);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .2s}
+.game.in-view{opacity:1;transform:translateY(0) scale(1)}
+.game:hover{transform:translateY(-7px) rotateX(2deg);box-shadow:0 20px 45px #0008,0 0 0 1px #51e0df22}
+.thumb{overflow:hidden}.thumb:after{content:"";position:absolute;inset:-80% -30%;background:linear-gradient(115deg,transparent 42%,#ffffff22 50%,transparent 58%);transform:translateX(-70%);transition:transform .65s ease}.game:hover .thumb:after{transform:translateX(70%)}
+.filter,.play,.visit,.language-btn{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}.filter:hover,.play:hover,.visit:hover,.language-btn:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 8px 22px #0004}
+@keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.side-3d{opacity:.32;width:54px}.side-3d i{scale:.72}main{padding-left:22px;padding-right:22px}}
+@media(max-width:600px){.side-3d{display:none}.game{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.game{opacity:1;transform:none}}
+
+
+/* Game mode: tijdens spelen is uitsluitend het speelvenster zichtbaar. */
+body.game-mode{overflow:hidden!important}
+body.game-mode>header,body.game-mode>main,body.game-mode>footer,body.game-mode>.side-3d,body.game-mode>.scroll-progress{visibility:hidden!important}
+body.game-mode #player{display:flex!important;position:fixed!important;inset:0!important;z-index:999999!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#000!important;flex-direction:column!important;visibility:visible!important}
+body.game-mode #player .playerhead{flex:0 0 42px!important;min-height:42px!important;padding:5px 10px!important;background:#080d16!important;color:#fff!important}
+body.game-mode #player .playerhead strong{font-size:13px!important}
+body.game-mode #player .framewrap{height:auto!important;min-height:0!important;flex:1 1 auto!important;width:100%!important}
+body.game-mode #player .framewrap iframe{display:block!important;width:100%!important;height:100%!important;border:0!important;background:#000!important}
+body.game-mode #player .note{display:none!important}
+body.game-mode #player .close{background:#a22!important}
+
 </style>
 </head>
 <body>
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="side-3d left" aria-hidden="true"><i class="orb orb-a"></i><i class="cube cube-a"><b></b></i><i class="ring ring-a"></i><i class="orb orb-b"></i></div>
+<div class="side-3d right" aria-hidden="true"><i class="cube cube-b"><b></b></i><i class="orb orb-c"></i><i class="ring ring-b"></i><i class="cube cube-c"><b></b></i></div>
 <header>
  <div class="brand"><div class="logo">🎮</div><div>STIJN UNBLOCKED GAMES<div class="tag">PLAY • EXPLORE • HAVE FUN</div></div></div>
  <nav id="filters"></nav><div class="language-wrap"><button class="language-btn" id="languageBtn" aria-expanded="false">🌐 Language / Taal</button><div class="language-panel" id="languagePanel"><input class="language-search" id="languageSearch" placeholder="🔎 Zoek taal of dialect..." autocomplete="off"><div class="language-list" id="languageList"></div></div></div><div id="google_translate_element"></div>
@@ -42,11 +90,11 @@ footer{text-align:center;color:#71829d;padding:25px;border-top:1px solid var(--l
  <div class="toolbar"><input class="search" id="search" placeholder="🔎 Zoek een game..." autocomplete="off"><span class="count" id="count"></span></div>
  <section class="grid" id="games"></section>
 </main>
-<footer>© Stijn unblocked games • Fan-gameportaal. Drive U-7 gamecollecties toegevoegd (populair/nieuw, Flash en rijden). Niet alle bronpagina’s publiceren directe HTML-embedlinks; die kaarten openen daarom de betreffende collectiepagina. Games en merken blijven eigendom van hun makers.</footer>
+<footer>© Stijn unblocked games • Fan-gameportaal. Drive U-7 gamecollecties toegevoegd (populair/nieuw, Flash en rijden). Voor broncollecties zonder losse HTML-game opent de knop de bronpagina in een nieuw tabblad. Games en merken blijven eigendom van hun makers.</footer>
 <script>
 const games=[
 {name:"Hazmob FPS",cat:"Shooters",emoji:"🎯",desc:"Online first-person shooter actie.",url:"https://hazmob.com/",colors:["#173c63","#246f91"]},
-{name:"GTA 5",cat:"GTA & actie",emoji:"🚘",desc:"GTA-stijl gameportal. Als de game niet werkt, kies Minecraft hieronder.",url:"https://playgta5.com/",colors:["#4a2d21","#9b5128"]},
+{name:"GTA 5",cat:"GTA & actie",emoji:"🚘",desc:"Start GTA 5 vanuit Stijn Unblocked Games.",url:"https://playgta5.com/",colors:["#4a2d21","#9b5128"]},
 {name:"Eaglercraft Minecraft",cat:"Minecraft",emoji:"⛏️",desc:"Minecraft in je browser via Eaglercraft.",url:"https://eaglercraft.com/",colors:["#31512c","#7a9d48"]},
 {name:"Nitro Car",cat:"Racing",emoji:"🏎️",desc:"Snelle auto's en raceactie.",url:"https://nitro.car/",colors:["#542c77","#b44c9d"]},
 {name:"Hihoy Games",cat:"Alle categorieën",emoji:"🕹️",desc:"Ontdek de verschillende gamecategorieën van Hihoy.",url:"https://www.hihoy.com/",colors:["#6a3d25","#b77a38"]},
@@ -334,8 +382,8 @@ const games=[
 const categories=["Alles",...new Set(games.map(g=>g.cat))];let active="Alles";
 const filters=document.getElementById("filters"),grid=document.getElementById("games"),search=document.getElementById("search");
 function drawFilters(){filters.innerHTML=categories.map(c=>`<button class="filter ${c===active?"active":""}" data-cat="${c}">${c}</button>`).join("");filters.querySelectorAll("button").forEach(b=>b.onclick=()=>{active=b.dataset.cat;drawFilters();drawGames()})}
-function drawGames(){const q=search.value.toLowerCase();const shown=games.filter(g=>(active==="Alles"||g.cat===active)&&(g.name+" "+g.desc+" "+g.cat).toLowerCase().includes(q));document.getElementById("count").textContent=shown.length+" games";grid.innerHTML=shown.map((g)=>{const i=games.indexOf(g);return `<article class="game"><div class="thumb" style="--c1:${g.colors[0]};--c2:${g.colors[1]}"><span class="pill">${g.cat}</span>${g.emoji}</div><div class="gamebody"><h3>${g.name}</h3><p>${g.desc}</p><div class="actions"><button class="play" onclick="playGame(${i})">${g.source?"▶ OPEN COLLECTIE":"▶ SPEEL NU"}</button><a class="visit" href="${g.url}" target="_blank" rel="noopener">${g.source?"Bronpagina ↗":"Website ↗"}</a></div></div></article>`}).join("")||"<p>Geen games gevonden. Probeer een andere zoekterm.</p>"}
-function playGame(i){const g=games[i];document.getElementById("playingTitle").textContent=g.name+(g.source?" — collectiepagina (geen directe embedlink beschikbaar)":"");document.getElementById("gameFrame").src=g.url;document.getElementById("player").style.display="block";document.getElementById("player").scrollIntoView({behavior:"smooth",block:"start"})}
+function drawGames(){const q=search.value.toLowerCase();const shown=games.filter(g=>(active==="Alles"||g.cat===active)&&(g.name+" "+g.desc+" "+g.cat).toLowerCase().includes(q));document.getElementById("count").textContent=shown.length+" games";grid.innerHTML=shown.map((g)=>{const i=games.indexOf(g);return `<article class="game"><div class="thumb" style="--c1:${g.colors[0]};--c2:${g.colors[1]}"><span class="pill">${g.cat}</span>${g.emoji}</div><div class="gamebody"><h3>${g.name}</h3><p>${g.desc}</p><div class="actions"><button class="play" onclick="playGame(${i})">${g.source?"▶ OPEN BRONPAGINA":"▶ SPEEL NU"}</button><a class="visit" href="${g.url}" target="_blank" rel="noopener">${g.source?"Bronpagina ↗":"Website ↗"}</a></div></div></article>`}).join("")||"<p>Geen games gevonden. Probeer een andere zoekterm.</p>"}
+function playGame(i){const g=games[i];if(g.source){window.open(g.url,"_blank","noopener,noreferrer");return;}document.getElementById("playingTitle").textContent=g.name;document.getElementById("gameFrame").src=g.url;document.getElementById("player").style.display="flex";document.body.classList.add("game-mode")}
 async function toggleGameFullscreen(){
  const player=document.getElementById("player");
  const frame=document.getElementById("gameFrame");
@@ -347,8 +395,15 @@ async function toggleGameFullscreen(){
  }catch(error){console.warn("Fullscreen kon niet worden gestart:",error);alert("Fullscreen kon niet worden gestart. Probeer de browserinstellingen of druk op F11.");}
 }
 document.addEventListener("fullscreenchange",()=>{const b=document.getElementById("fullscreenBtn");if(b)b.textContent=document.fullscreenElement?"⛶ Fullscreen sluiten":"⛶ Fullscreen";});
-function closeGame(){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});document.getElementById("gameFrame").src="about:blank";document.getElementById("player").style.display="none"}
+function closeGame(){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});document.getElementById("gameFrame").src="about:blank";document.getElementById("player").style.display="none";document.body.classList.remove("game-mode")}
 search.addEventListener("input",drawGames);drawFilters();drawGames();
+function observeGameCards(){const cards=document.querySelectorAll(".game");if(!("IntersectionObserver" in window)){cards.forEach(c=>c.classList.add("in-view"));return;}const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("in-view");io.unobserve(entry.target);}}),{threshold:.08});cards.forEach(c=>io.observe(c));}
+const originalDrawGames=drawGames;
+drawGames=function(){originalDrawGames();observeGameCards();};
+observeGameCards();
+let scrollTick=false;function updateScrollScene(){const max=document.documentElement.scrollHeight-innerHeight;const progress=max>0?(scrollY/max)*100:0;document.getElementById("scrollProgress").style.width=progress+"%";document.querySelectorAll(".side-3d i").forEach((el,index)=>{const dir=index%2===0?1:-1;const speed=.055+(index%3)*.025;el.style.translate=`0 ${scrollY*speed*dir}px`;el.style.rotate=`${scrollY*.025*dir}deg`;});scrollTick=false;}
+addEventListener("scroll",()=>{if(!scrollTick){requestAnimationFrame(updateScrollScene);scrollTick=true;}},{passive:true});updateScrollScene();
+
 
 // Zoekbare talen en regionale taalvarianten. Vertaling gebeurt via Google Translate.
 const languageChoices = [
